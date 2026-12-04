@@ -13,19 +13,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: pre-commit/action@v3.0.1
   test-bazel:
-    runs-on: macos-14
+    runs-on: xcode-27
     strategy:
       fail-fast: false
       matrix:
         bazel_version:
-          - "7.x"
           - "8.x"
           - "9.x"
           - "latest"
           - "last_green"
     steps:
       - uses: actions/checkout@v4
-      - run: sudo xcode-select -s /Applications/Xcode_16.2.app
+      - run: sudo xcode-select -s /Applications/Xcode_27.2.app
       - env:
           USE_BAZEL_VERSION: ${{ matrix.bazel_version }}
         run: |
@@ -33,12 +32,12 @@ jobs:
           bazelisk test //...
 
   test-swiftpm:
-    runs-on: macos-14
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
-      - run: sudo xcode-select -s /Applications/Xcode_16.2.app
+      - run: sudo xcode-select -s /Applications/Xcode_27.2.app
       - run: swift build
-      - run: swift test
+      - run: swift test --enable-index-store
 
   test-swiftpm-linux:
     runs-on: ubuntu-latest
@@ -52,12 +51,11 @@ jobs:
 
   test-linux:
     runs-on: ubuntu-latest
-    container: swift:6.3
+    container: swift:6.4
     strategy:
       fail-fast: false
       matrix:
         bazel_version:
-          - "7.x"
           - "8.x"
           - "9.x"
           - "latest"

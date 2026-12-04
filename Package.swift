@@ -16,6 +16,8 @@ let XcodePath = String(decoding: data, as: UTF8.self).trimmingCharacters(in: .ne
 
 let indexLinkerSettings: [LinkerSetting] = [
     .unsafeFlags(["-L\(XcodePath)/Toolchains/XcodeDefault.xctoolchain/usr/lib"]),
+    // Link the toolchain dylib explicitly because the package also produces a library named IndexStore.
+    .unsafeFlags(["\(XcodePath)/Toolchains/XcodeDefault.xctoolchain/usr/lib/libIndexStore.dylib"]),
     .unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "\(XcodePath)/Toolchains/XcodeDefault.xctoolchain/usr/lib"]),
 ]
 
