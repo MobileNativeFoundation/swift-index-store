@@ -32,8 +32,8 @@ def swift_index_store_dependencies(bzlmod = False):
     _maybe(
         http_archive,
         name = "StaticIndexStore",
-        url = "https://github.com/keith/StaticIndexStore/releases/download/5.7/libIndexStore.xcframework.zip",
-        sha256 = "da69bab932357a817aa0756e400be86d7156040bfbea8eded7a3acc529320731",
+        url = "https://github.com/keith/StaticIndexStore/releases/download/6.4.2/libIndexStore.xcframework.zip",
+        sha256 = "e726f2b4dfe8efacfaf870cd628bd8f37d79c18e9890a012cb66c472d0e2bed9",
         build_file_content = """
 load("@build_bazel_rules_apple//apple:apple.bzl", "apple_static_xcframework_import")
 
