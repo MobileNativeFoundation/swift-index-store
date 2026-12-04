@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo xcode-select -s /Applications/Xcode_27.2.app
       - run: swift build
-      - run: swift test
+      - run: swift test --enable-index-store
 
   test-swiftpm-linux:
     runs-on: ubuntu-latest
@@ -51,7 +51,7 @@ jobs:
 
   test-linux:
     runs-on: ubuntu-latest
-    container: swift:6.3
+    container: swift:6.4
     strategy:
       fail-fast: false
       matrix:

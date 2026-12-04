@@ -14,6 +14,12 @@ func determineIndexStorePath() -> String {
     }
 
 #if os(macOS)
+    let swiftBuildIndexStore = Bundle(for: IndexStoreTests.self).bundleURL
+        .deletingLastPathComponent().appendingPathComponent("index/store").path
+    if FileManager.default.fileExists(atPath: swiftBuildIndexStore) {
+        return swiftBuildIndexStore
+    }
+
     guard let service = ProcessInfo.processInfo.environment["XPC_SERVICE_NAME"] else {
         preconditionFailure("Expected XPC_SERVICE_NAME environment variable")
     }
